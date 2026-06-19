@@ -1,0 +1,120 @@
+---
+import PropertyCard from './PropertyCard.astro';
+import { properties } from '../data/properties.js';
+---
+
+<section class="section collections" id="collections">
+  <div class="container">
+
+    <div class="collections-header">
+      <div class="collections-header-left">
+        <span class="label">Current Portfolio</span>
+        <div class="gold-rule" style="margin-top:0.75rem;"></div>
+        <h2 class="display collections-heading">
+          Active <em>Collections</em>
+        </h2>
+      </div>
+      <a href="#contact" class="btn btn-dark collections-all">
+        Explore All Estates →
+      </a>
+    </div>
+
+    <div class="collections-grid">
+      {properties.map((p) => (
+        <PropertyCard
+          tag={p.tag}
+          tagType={p.tagType}
+          name={p.name}
+          location={p.location}
+          price={p.price}
+          type={p.type}
+          beds={p.beds}
+          image={p.image}
+        />
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .collections {
+    background: var(--cream);
+    border-top: var(--gold-rule);
+  }
+
+  .collections-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .collections-heading {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--ink);
+    margin-top: 0.5rem;
+    line-height: 1.1;
+  }
+
+  .collections-heading em {
+    font-style: italic;
+    color: var(--green-mid);
+  }
+
+  .btn-dark {
+    display: inline-block;
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--green-deep);
+    color: var(--green-deep);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .btn-dark:hover {
+    background: var(--green-deep);
+    color: var(--white);
+  }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  @media (max-width: 960px) {
+    .collections-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .collections-all { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .collections-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .collections-header {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      gap: 1rem;
+    }
+    .collections-heading {
+      font-size: clamp(1.7rem, 7vw, 2.2rem);
+    }
+    .collections-all {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>

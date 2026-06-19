@@ -1,0 +1,437 @@
+---
+---
+
+<section class="contact" id="contact">
+  <div class="orb c-orb-1"></div>
+  <div class="orb c-orb-2"></div>
+
+  <div class="c-container">
+
+    <!-- Left: Text -->
+    <div class="c-left">
+      <span class="c-label">Get In Touch</span>
+      <div class="c-gold-rule"></div>
+      <h2 class="c-heading">Begin the <em>Dialogue</em></h2>
+      <p class="c-body">
+        Whether you're looking for your first home or your finest one — we're here to listen, guide, and find exactly what you're looking for.
+      </p>
+
+      <div class="c-info">
+        <div class="c-info-item">
+          <span class="c-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </span>
+          <div>
+            <span class="c-info-label">Phone</span>
+            <span class="c-info-val">+91 98765 43210</span>
+          </div>
+        </div>
+        <div class="c-info-item">
+          <span class="c-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </span>
+          <div>
+            <span class="c-info-label">Email</span>
+            <span class="c-info-val">hello@kaviproperties.in</span>
+          </div>
+        </div>
+        <div class="c-info-item">
+          <span class="c-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span>
+          <div>
+            <span class="c-info-label">Location</span>
+            <span class="c-info-val">Coimbatore, Tamil Nadu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="c-right">
+      <div class="c-form-wrap">
+        <form class="c-form" id="contactForm">
+          <div class="c-row">
+            <div class="c-field">
+              <label class="c-field-label" for="fullname">Full Name</label>
+              <input class="c-input" type="text" id="fullname" name="fullname" placeholder="Your name" required />
+            </div>
+            <div class="c-field">
+              <label class="c-field-label" for="email">Email Address</label>
+              <input class="c-input" type="email" id="email" name="email" placeholder="you@email.com" required />
+            </div>
+          </div>
+
+          <div class="c-field">
+            <label class="c-field-label" for="interest">I'm interested in</label>
+            <select class="c-input c-select" id="interest" name="interest">
+              <option value="">Select a property type</option>
+              <option>Apartments</option>
+              <option>Villas</option>
+              <option>Penthouses</option>
+              <option>Commercial Spaces</option>
+              <option>Land / Plots</option>
+            </select>
+          </div>
+
+          <div class="c-field">
+            <label class="c-field-label" for="message">Message</label>
+            <textarea class="c-input c-textarea" id="message" name="message" placeholder="Tell us what you're looking for..." rows="4"></textarea>
+          </div>
+
+          <button class="c-btn" type="submit">
+            <span class="c-btn-text">Send Enquiry</span>
+            <span class="c-btn-arrow">→</span>
+          </button>
+
+          <p class="c-success" id="successMsg">✓ Message sent! We'll be in touch shortly.</p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Form submit animation
+  const form = document.getElementById('contactForm') as HTMLFormElement;
+  const success = document.getElementById('successMsg') as HTMLElement;
+  const btn = form?.querySelector('.c-btn') as HTMLElement;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    btn.classList.add('loading');
+    btn.setAttribute('disabled', 'true');
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      btn.classList.add('done');
+      success.classList.add('visible');
+      form.reset();
+      setTimeout(() => {
+        btn.classList.remove('done');
+        btn.removeAttribute('disabled');
+        success.classList.remove('visible');
+      }, 4000);
+    }, 1200);
+  });
+
+  // Input focus line animation
+  document.querySelectorAll('.c-input').forEach(input => {
+    input.addEventListener('focus', () => input.closest('.c-field')?.classList.add('focused'));
+    input.addEventListener('blur',  () => input.closest('.c-field')?.classList.remove('focused'));
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        (e.target as HTMLElement).classList.add('c-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.c-left, .c-right').forEach(el => io.observe(el));
+</script>
+
+<style>
+  .contact {
+    position: relative;
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+    background: #F9F6EF;
+    overflow: hidden;
+    border-top: 2px solid rgba(230,184,0,0.3);
+  }
+
+  /* Orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .c-orb-1 {
+    width: 420px; height: 420px;
+    top: -120px; right: -80px;
+    background: radial-gradient(circle, rgba(26,92,42,0.07) 0%, transparent 70%);
+    animation: corbf 10s ease-in-out infinite;
+  }
+  .c-orb-2 {
+    width: 300px; height: 300px;
+    bottom: -80px; left: -60px;
+    background: radial-gradient(circle, rgba(230,184,0,0.08) 0%, transparent 70%);
+    animation: corbf 13s ease-in-out infinite reverse;
+  }
+  @keyframes corbf {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-24px); }
+  }
+
+  /* Layout */
+  .c-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Left ── */
+  .c-left {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .c-left.c-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .c-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #1A5C2A;
+    margin-bottom: 0.75rem;
+  }
+
+  .c-gold-rule {
+    width: 48px; height: 2px;
+    background: #E6B800;
+    margin-bottom: 1.25rem;
+  }
+
+  .c-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: #0F1A10;
+    margin: 0 0 1.25rem;
+  }
+  .c-heading em {
+    font-style: italic;
+    color: #1A5C2A;
+  }
+
+  .c-body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem;
+    color: #4a5c4b;
+    line-height: 1.85;
+    margin: 0 0 2.5rem;
+  }
+
+  /* Info items */
+  .c-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .c-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .c-info-icon {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(26,92,42,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: #1A5C2A;
+    flex-shrink: 0;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+  .c-info-item:hover .c-info-icon {
+    background: #1A5C2A;
+    color: #fff;
+    border-color: #1A5C2A;
+  }
+
+  .c-info-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #E6B800;
+    margin-bottom: 0.2rem;
+  }
+
+  .c-info-val {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: #0F1A10;
+  }
+
+  /* ── Right ── */
+  .c-right {
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s;
+  }
+  .c-right.c-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .c-form-wrap {
+    background: #fff;
+    border: 1px solid rgba(26,92,42,0.1);
+    padding: 2.5rem;
+    box-shadow: 0 12px 40px rgba(15,26,16,0.07);
+  }
+
+  .c-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .c-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .c-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  .c-field-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #3D4F3E;
+    transition: color 0.25s ease;
+  }
+  .c-field.focused .c-field-label { color: #1A5C2A; }
+
+  .c-input {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    color: #0F1A10;
+    background: #F9F6EF;
+    border: 1px solid rgba(15,26,16,0.12);
+    border-bottom: 2px solid rgba(15,26,16,0.12);
+    padding: 0.85rem 1rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    appearance: none;
+  }
+  .c-input:focus {
+    background: #fff;
+    border-color: rgba(26,92,42,0.2);
+    border-bottom-color: #1A5C2A;
+  }
+  .c-input::placeholder { color: #9aaa9b; }
+
+  .c-textarea { resize: none; }
+
+  .c-select { cursor: pointer; }
+
+  /* Submit button */
+  .c-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    background: #1A5C2A;
+    color: #fff;
+    border: 1px solid #1A5C2A;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    align-self: flex-start;
+  }
+  .c-btn:hover:not([disabled]) {
+    background: #E6B800;
+    border-color: #E6B800;
+    color: #0F1A10;
+  }
+  .c-btn:active { transform: scale(0.98); }
+
+  .c-btn-arrow {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+  }
+  .c-btn:hover .c-btn-arrow { transform: translateX(4px); }
+
+  .c-btn.loading .c-btn-text::after {
+    content: '...';
+    animation: dots 1s steps(3, end) infinite;
+  }
+  @keyframes dots {
+    0%,100% { content: '.'; }
+    33%      { content: '..'; }
+    66%      { content: '...'; }
+  }
+
+  .c-btn.done { background: #2E7D32; border-color: #2E7D32; }
+
+  /* Success message */
+  .c-success {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: #1A5C2A;
+    background: rgba(26,92,42,0.08);
+    border: 1px solid rgba(26,92,42,0.2);
+    padding: 0.85rem 1.25rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    display: none;
+  }
+  .c-success.visible {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  /* Responsive */
+  @media (max-width: 860px) {
+    .c-container { grid-template-columns: 1fr; gap: 2.5rem; }
+    .c-right { transform: translateY(24px); }
+    .c-right.c-visible { transform: translateY(0); }
+  }
+  @media (max-width: 540px) {
+    .contact { padding: 3rem 1.25rem; }
+    .c-heading { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+    .c-body { font-size: 0.88rem; }
+    .c-row { grid-template-columns: 1fr; gap: 1rem; }
+    .c-form-wrap { padding: 1.5rem 1rem; }
+    .c-form { gap: 1.25rem; }
+    .c-btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .c-info { gap: 1rem; }
+    .c-info-val { font-size: 0.85rem; }
+  }
+</style>

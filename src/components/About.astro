@@ -1,0 +1,261 @@
+---
+---
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+
+    <!-- Left: Content -->
+    <div class="about-content">
+      <span class="label">Who We Are</span>
+      <div class="gold-rule" style="margin-top:0.75rem;"></div>
+
+      <h2 class="display about-heading">
+        Property is not just<br />
+        <em>an asset. It's identity.</em>
+      </h2>
+
+      <p class="about-body">
+        Kavi Properties is a premium real estate firm based in South India, 
+        curating residential and commercial spaces that reflect how modern 
+        people actually want to live — with clarity, comfort, and intention.
+      </p>
+
+      <p class="about-body">
+        We work across Tamil Nadu, Kerala, and Karnataka, partnering with 
+        architects and developers who share our belief that great design 
+        should be accessible to those who value it most.
+      </p>
+
+      <!-- Replace the about-stats div -->
+<div class="about-stats">
+  <div class="stat-item">
+    <span class="stat-num">200+</span>
+    <span class="label">Properties Sold</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">12+</span>
+    <span class="label">Years Active</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="label">States Covered</span>
+  </div>
+</div>
+
+      <a href="#contact" class="btn btn-dark">Start a Conversation</a>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="about-visual">
+      <div class="about-img-main">
+        <img src="/images/about-main.jpg" alt="Modern luxury interior" />
+      </div>
+      <div class="about-quote">
+        <p>"True luxury is space, light, and the freedom to live without compromise."</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--white);
+    border-top: var(--gold-rule);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  /* ── Content ── */
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .about-heading {
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    color: var(--ink);
+    margin: 1.25rem 0 1.5rem;
+    line-height: 1.15;
+  }
+
+  .about-heading em {
+    font-style: italic;
+    color: var(--green-mid);
+  }
+
+  .about-body {
+    font-size: 0.97rem;
+    color: var(--ink-muted);
+    line-height: 1.85;
+    margin-bottom: 1.1rem;
+  }
+
+  /* Stats row */
+  .about-stats {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin: 2.5rem 0 2.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid rgba(15,26,16,0.1);
+    border-bottom: 1px solid rgba(15,26,16,0.1);
+  }
+
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+  .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid rgba(15,26,16,0.1);
+  text-align: center;
+}
+  
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--green-deep);
+  line-height: 1;
+}
+
+.stat-item .label {
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+
+  /* Button */
+  .btn-dark {
+    display: inline-block;
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--green-deep);
+    color: var(--green-deep);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+    align-self: flex-start;
+  }
+
+  .btn-dark:hover {
+    background: var(--green-deep);
+    color: var(--white);
+  }
+
+  /* ── Visual ── */
+  .about-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .about-img-main {
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+  }
+
+  .about-img-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+
+  .about-img-main:hover img {
+    transform: scale(1.03);
+  }
+
+  .about-quote {
+    background: var(--green-deep);
+    padding: 1.75rem 2rem;
+  }
+
+  .about-quote p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--cream);
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+
+  /* Mobile */
+  /* Tablet */
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-img-main {
+      height: 320px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin: 2.5rem 0;
+      border: 1px solid rgba(15,26,16,0.1);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 540px) {
+    .about-grid {
+      gap: 2rem;
+    }
+    .about-heading {
+      font-size: clamp(1.7rem, 7vw, 2.2rem);
+      margin: 1rem 0 1.25rem;
+    }
+    .about-heading br { display: none; }
+    .about-body {
+      font-size: 0.9rem;
+    }
+    .about-stats {
+      grid-template-columns: repeat(3, 1fr);
+      padding: 0;
+    }
+    .stat-item {
+      padding: 1rem 0.5rem;
+      border-right: 1px solid rgba(15,26,16,0.1);
+    }
+    .stat-num {
+      font-size: 1.8rem;
+    }
+    .stat-item .label {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+    .about-img-main {
+      height: 260px;
+    }
+    .about-quote {
+      padding: 1.25rem 1.25rem;
+    }
+    .about-quote p {
+      font-size: 0.9rem;
+    }
+    .btn-dark {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>

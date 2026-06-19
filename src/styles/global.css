@@ -1,0 +1,114 @@
+/* ─── Google Fonts ─── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap');
+
+/* ─── CSS Variables ─── */
+:root {
+  --green-deep:  #1A5C2A;
+  --green-mid:   #2E7D32;
+  --green-light: #4CAF50;
+  --gold:        #E6B800;
+  --cream:       #F9F6EF;
+  --white:       #FFFFFF;
+  --ink:         #0F1A10;
+  --ink-muted:   #3D4F3E;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-label:   'Space Grotesk', sans-serif;
+
+  --section-pad: clamp(4rem, 8vw, 7rem);
+  --max-width: 1200px;
+  --gold-rule: 2px solid var(--gold);
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--white);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ─── Typography Scale ─── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─── Gold Rule (signature element) ─── */
+.gold-rule {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+/* ─── Section Wrapper ─── */
+.section {
+  padding: var(--section-pad) 1.5rem;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.btn-light {
+  color: var(--white);
+  border-color: var(--white);
+  background: transparent;
+}
+.btn-light:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.btn-gold {
+  color: var(--ink);
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.btn-gold:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

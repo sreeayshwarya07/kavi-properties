@@ -1,0 +1,573 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="About Us — Kavi Properties">
+  <Navbar />
+
+  <!-- HERO -->
+  <section class="ab-hero">
+    <div class="ab-hero-bg">
+      <img src="/images/hero.jpg" alt="Kavi Properties" />
+      <div class="ab-hero-overlay"></div>
+    </div>
+    <div class="ab-hero-content">
+      <span class="ab-label">Our Story</span>
+      <h1 class="ab-hero-title">We Don't Just Sell <br /><em>Properties. We Build Trust.</em></h1>
+      <p class="ab-hero-sub">Over a decade of helping families, investors, and dreamers find spaces that truly feel like home.</p>
+    </div>
+    <div class="ab-scroll-line"></div>
+  </section>
+
+  <!-- INTRO SPLIT -->
+  <section class="ab-intro">
+    <div class="ab-container ab-intro-grid">
+      <div class="ab-intro-left">
+        <span class="ab-label ab-label-dark">Who We Are</span>
+        <div class="ab-gold-rule"></div>
+        <h2 class="ab-heading">A firm built on <em>honesty</em> and attention to detail</h2>
+        <p class="ab-body">Kavi Properties was founded with one simple belief — that buying or renting a property should feel exciting, not stressful. We cut through the noise, the paperwork, and the confusion to give you a clear, honest path to the right space.</p>
+        <p class="ab-body">We work with a small, dedicated team that takes time to understand what you actually need — not just what you say you want. Because sometimes the best property is the one you haven't thought of yet.</p>
+      </div>
+      <div class="ab-intro-right">
+        <div class="ab-img-stack">
+          <div class="ab-img-main">
+            <img src="/images/about-main.jpg" alt="Our office" />
+          </div>
+          <div class="ab-img-badge">
+            <span class="ab-badge-num">12+</span>
+            <span class="ab-badge-text">Years of Experience</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BANNER -->
+  <section class="ab-stats">
+    <div class="ab-container ab-stats-grid">
+      {[
+        { num: "200+", label: "Properties Sold" },
+        { num: "98%",  label: "Client Satisfaction" },
+        { num: "3",    label: "States Covered" },
+        { num: "50+",  label: "Developer Partners" },
+      ].map(s => (
+        <div class="ab-stat">
+          <span class="ab-stat-num">{s.num}</span>
+          <span class="ab-stat-label">{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="ab-values">
+    <div class="ab-container">
+      <div class="ab-section-head">
+        <span class="ab-label ab-label-dark">What Drives Us</span>
+        <div class="ab-gold-rule"></div>
+        <h2 class="ab-heading">Our <em>Core Values</em></h2>
+      </div>
+      <div class="ab-values-grid">
+        {[
+          {
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
+            title: "People First",
+            desc: "Every decision we make starts with one question — is this good for our client? Not for the deal, not for the commission. For the person in front of us."
+          },
+          {
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>`,
+            title: "No Shortcuts",
+            desc: "We do the full due diligence every single time — legal checks, site visits, builder history. You get the complete picture before you sign anything."
+          },
+          {
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+            title: "Full Transparency",
+            desc: "No hidden fees, no vague answers, no fine print surprises. We tell you exactly what something costs, why, and whether it's worth it."
+          },
+          {
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>`,
+            title: "Long Term Relationships",
+            desc: "Most of our clients come back to us, or send someone they know. That's not an accident — it's what happens when you treat people right, consistently."
+          },
+        ].map((v, i) => (
+          <div class="ab-value-card" style={`--i:${i}`}>
+            <div class="ab-value-icon" set:html={v.icon} />
+            <h3 class="ab-value-title">{v.title}</h3>
+            <p class="ab-value-desc">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="ab-timeline">
+    <div class="ab-container">
+      <div class="ab-section-head">
+        <span class="ab-label ab-label-gold">Our Journey</span>
+        <div class="ab-gold-rule"></div>
+        <h2 class="ab-heading ab-heading-light">How We Got <em>Here</em></h2>
+      </div>
+      <div class="ab-timeline-list">
+        {[
+          { year: "2012", title: "Started Small", desc: "Founded by a team of three with a single office and a belief that real estate could be done differently — with honesty at the center." },
+          { year: "2015", title: "First 50 Families", desc: "Helped our 50th family find their home. This milestone reminded us why we started — and pushed us to grow without losing our values." },
+          { year: "2018", title: "Expanded Portfolio", desc: "Grew beyond residential properties into commercial spaces and plots, responding to what our clients actually needed." },
+          { year: "2021", title: "Digital Shift", desc: "Launched our online property listings and virtual tour services, making it easier for clients to explore options from anywhere." },
+          { year: "2024", title: "200+ Properties", desc: "Crossed 200 successful transactions and counting. Still the same team. Still the same values. Just a lot more experience." },
+        ].map((t, i) => (
+          <div class="ab-tl-item" style={`--i:${i}`}>
+            <div class="ab-tl-year">{t.year}</div>
+            <div class="ab-tl-dot"></div>
+            <div class="ab-tl-content">
+              <h4 class="ab-tl-title">{t.title}</h4>
+              <p class="ab-tl-desc">{t.desc}</p>
+            </div>
+          </div>
+        ))}
+        <div class="ab-tl-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="ab-cta">
+    <div class="ab-container ab-cta-inner">
+      <div>
+        <h2 class="ab-cta-heading display">Ready to find your <em>perfect property?</em></h2>
+        <p class="ab-cta-sub">Let's have a real conversation about what you're looking for.</p>
+      </div>
+      <a href="/contact" class="ab-cta-btn">Talk to Us →</a>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        (e.target as HTMLElement).classList.add('ab-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(
+    '.ab-intro-left, .ab-intro-right, .ab-value-card, .ab-tl-item, .ab-stat'
+  ).forEach(el => io.observe(el));
+</script>
+
+<style>
+  /* ── BASE ── */
+  .ab-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .ab-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .ab-label-dark { color: #1A5C2A; }
+  .ab-label-gold { color: #E6B800; }
+  .ab-gold-rule { width: 48px; height: 2px; background: #E6B800; margin-bottom: 1.25rem; }
+  .ab-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: #0F1A10;
+    margin: 0 0 1.25rem;
+  }
+  .ab-heading em { font-style: italic; color: #1A5C2A; }
+  .ab-heading-light { color: #fff; }
+  .ab-heading-light em { color: #E6B800; }
+  .ab-body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem;
+    color: #4a5c4b;
+    line-height: 1.85;
+    margin: 0 0 1rem;
+  }
+  .ab-section-head { max-width: 520px; margin-bottom: 3.5rem; }
+
+  /* ── HERO ── */
+  .ab-hero {
+    position: relative;
+    height: 88vh;
+    min-height: 560px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .ab-hero-bg { position: absolute; inset: 0; }
+  .ab-hero-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: abZoom 12s ease forwards; }
+  @keyframes abZoom { to { transform: scale(1); } }
+  .ab-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,20,10,0.2) 0%, rgba(10,20,10,0.85) 100%);
+  }
+  .ab-hero-content {
+    position: relative; z-index: 1;
+    max-width: 1200px; width: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem clamp(4rem, 8vw, 6rem);
+    animation: abFadeUp 0.9s ease 0.2s both;
+  }
+  @keyframes abFadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .ab-hero .ab-label { color: #E6B800; }
+  .ab-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+    margin: 0 0 1.25rem;
+    max-width: 700px;
+  }
+  .ab-hero-title em { font-style: italic; color: #E6B800; }
+  .ab-hero-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    line-height: 1.8;
+    margin: 0;
+  }
+  .ab-scroll-line {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(230,184,0,0.6));
+    animation: abScrollPulse 2s ease infinite;
+  }
+  @keyframes abScrollPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* ── INTRO ── */
+  .ab-intro { padding: clamp(4rem, 8vw, 7rem) 1.5rem; background: #fff; }
+  .ab-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .ab-intro-left { opacity: 0; transform: translateX(-24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .ab-intro-left.ab-visible { opacity: 1; transform: translateX(0); }
+  .ab-intro-right { opacity: 0; transform: translateX(24px); transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s; }
+  .ab-intro-right.ab-visible { opacity: 1; transform: translateX(0); }
+
+  .ab-img-stack { position: relative; }
+  .ab-img-main { height: 500px; overflow: hidden; }
+  .ab-img-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+  .ab-img-main:hover img { transform: scale(1.04); }
+  .ab-img-badge {
+    position: absolute;
+    bottom: -1.5rem; left: -1.5rem;
+    background: #1A5C2A;
+    padding: 1.5rem 2rem;
+    display: flex; flex-direction: column; gap: 0.25rem;
+  }
+  .ab-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #E6B800;
+    line-height: 1;
+  }
+  .ab-badge-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ── STATS ── */
+  .ab-stats {
+    background: #0F1A10;
+    padding: 3.5rem 1.5rem;
+    border-top: 2px solid rgba(230,184,0,0.2);
+    border-bottom: 2px solid rgba(230,184,0,0.2);
+  }
+  .ab-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .ab-stat {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    padding: 2rem 1rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: calc(var(--i, 0) * 0.1s);
+  }
+  .ab-stat:last-child { border-right: none; }
+  .ab-stat.ab-visible { opacity: 1; transform: translateY(0); }
+  .ab-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: #E6B800; line-height: 1;
+  }
+  .ab-stat-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+    text-align: center;
+  }
+
+  /* ── VALUES ── */
+  .ab-values {
+  padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+  background: linear-gradient(160deg, #f4f1e8 0%, #faf8f2 60%, #eef5ef 100%);
+}
+  .ab-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+  .ab-value-card {
+  background: #fff;
+  padding: 2.75rem 2.25rem;
+  border: 1px solid rgba(15,26,16,0.07);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.35s ease;
+  transition-delay: calc(var(--i) * 0.1s);
+}
+    .ab-value-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1A5C2A, #E6B800);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.ab-value-card:hover::before { transform: scaleX(1); }
+    
+  .ab-value-card.ab-visible { opacity: 1; transform: translateY(0); }
+  .ab-value-card:hover {
+  box-shadow: 0 20px 48px rgba(15,26,16,0.1);
+  transform: translateY(-4px);
+}
+.ab-value-card.ab-visible:hover { transform: translateY(-4px); }
+
+  .ab-value-icon {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+  background: rgba(26,92,42,0.07);
+  border-radius: 50%;
+  color: #1A5C2A;
+  margin-bottom: 1.5rem;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+  .ab-value-card:hover .ab-value-icon {
+  background: #1A5C2A;
+  color: #E6B800;
+  transform: scale(1.08);
+}
+  .ab-value-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem; font-weight: 400;
+  color: #0F1A10; margin: 0 0 0.85rem;
+}
+  .ab-value-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; color: #4a5c4b; line-height: 1.9; margin: 0;
+}
+  /* ── TIMELINE ── */
+  .ab-timeline {
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+    background: #1A5C2A;
+    position: relative; overflow: hidden;
+  }
+  .ab-timeline::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(230,184,0,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ab-timeline-list {
+    position: relative;
+    display: flex; flex-direction: column; gap: 0;
+    padding-left: 160px;
+    max-width: 800px;
+  }
+  .ab-tl-line {
+    position: absolute;
+    left: 148px; top: 12px; bottom: 12px;
+    width: 1px;
+    background: linear-gradient(to bottom, #E6B800, rgba(230,184,0,0.1));
+  }
+  .ab-tl-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0 0 3rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 0.15s);
+}
+.ab-tl-item.ab-visible { opacity: 1; transform: translateY(0); }
+  .ab-tl-year {
+  position: absolute;
+  left: -160px; top: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 300;
+  color: #E6B800; line-height: 1;
+  text-align: right; width: 130px;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i) * 0.15s + 0.2s);
+}
+.ab-tl-item.ab-visible .ab-tl-year {
+  opacity: 1;
+  transform: translateX(0);
+}
+  .ab-tl-dot {
+  position: absolute; left: -18px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #E6B800;
+  border: 2px solid #1A5C2A;
+  box-shadow: 0 0 0 3px rgba(230,184,0,0.25);
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i) * 0.15s + 0.3s);
+}
+.ab-tl-item.ab-visible .ab-tl-dot {
+  transform: scale(1);
+}
+  .ab-tl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 400;
+  color: #fff; margin: 0 0 0.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i) * 0.15s + 0.35s);
+}
+.ab-tl-item.ab-visible .ab-tl-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+  .ab-tl-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.85; margin: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i) * 0.15s + 0.45s);
+}
+.ab-tl-item.ab-visible .ab-tl-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+  /* ── CTA BAND ── */
+  .ab-cta {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+    background: #F9F6EF;
+    border-top: 2px solid rgba(230,184,0,0.25);
+  }
+  .ab-cta-inner {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 3rem; flex-wrap: wrap;
+  }
+  .ab-cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 300; color: #0F1A10;
+    margin: 0 0 0.5rem; line-height: 1.2;
+  }
+  .ab-cta-heading em { font-style: italic; color: #1A5C2A; }
+  .ab-cta-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: #4a5c4b; margin: 0;
+  }
+  .ab-cta-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.14em;
+    text-transform: uppercase; white-space: nowrap;
+    padding: 1rem 2.5rem;
+    background: #1A5C2A; color: #fff;
+    border: 1px solid #1A5C2A;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .ab-cta-btn:hover { background: #E6B800; border-color: #E6B800; color: #0F1A10; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .ab-intro-grid { grid-template-columns: 1fr; }
+    .ab-img-main { height: 340px; }
+    .ab-img-badge { left: 1rem; bottom: -1rem; }
+    .ab-values-grid { grid-template-columns: 1fr; }
+    .ab-stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .ab-stat { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .ab-timeline-list { padding-left: 120px; }
+    .ab-tl-year { left: -120px; width: 95px; font-size: 1.1rem; }
+  }
+
+  @media (max-width: 560px) {
+    .ab-hero-title { font-size: clamp(2rem, 8vw, 2.8rem); }
+    .ab-hero-title br { display: none; }
+    .ab-hero-sub { font-size: 0.88rem; }
+    .ab-hero { height: 70vh; min-height: 480px; }
+
+    .ab-intro { padding: 3rem 1.25rem; }
+    .ab-intro-grid { gap: 2rem; }
+    .ab-img-main { height: 260px; }
+    .ab-img-badge { left: 0.75rem; bottom: -0.75rem; padding: 1rem 1.25rem; }
+    .ab-badge-num { font-size: 1.8rem; }
+
+    .ab-stats-grid { grid-template-columns: 1fr 1fr; }
+    .ab-stat { padding: 1.5rem 0.75rem; }
+    .ab-stat-num { font-size: 2.2rem; }
+
+    .ab-values { padding: 3rem 1.25rem; }
+    .ab-values-grid { gap: 1.25rem; }
+    .ab-value-card { padding: 2rem 1.5rem; }
+
+    .ab-timeline { padding: 3rem 1.25rem; }
+    .ab-timeline-list {
+      padding-left: 0;
+      padding-top: 0;
+    }
+    .ab-tl-line { display: none; }
+    .ab-tl-item {
+      padding: 0 0 2rem 0;
+      border-left: 2px solid rgba(230,184,0,0.3);
+      padding-left: 1.25rem;
+    }
+    .ab-tl-year {
+      position: static;
+      width: auto;
+      font-size: 0.88rem;
+      text-align: left;
+      transform: none;
+      opacity: 1;
+    }
+    .ab-tl-item.ab-visible .ab-tl-year { transform: none; }
+    .ab-tl-dot { display: none; }
+    .ab-tl-title { font-size: 1.1rem; }
+
+    .ab-cta-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .ab-cta-btn { width: 100%; text-align: center; }
+    .ab-heading { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+    .ab-section-head { margin-bottom: 2rem; }
+  }
+</style>

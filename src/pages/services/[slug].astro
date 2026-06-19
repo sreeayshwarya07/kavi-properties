@@ -1,0 +1,678 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const serviceImages: Record<string, string[]> = {
+  'plots-land': ['/images/properties/prop4.jpg', '/images/properties/prop4.jpg'],
+  'independent-houses': ['/images/properties/prop2.jpg', '/images/properties/prop6.jpg'],
+  'apartments-flats': ['/images/properties/prop1.jpg', '/images/properties/prop5.jpg'],
+  'furnished-houses': ['/images/properties/prop3.jpg', '/images/properties/prop8.jpg'],
+  'semi-furnished-houses': ['/images/properties/prop6.jpg', '/images/properties/prop2.jpg'],
+  'under-construction': ['/images/properties/prop1.jpg', '/images/properties/prop4.jpg'],
+  'commercial-properties': ['/images/properties/prop1.jpg', '/images/properties/prop5.jpg'],
+  'rentals': ['/images/properties/prop6.jpg', '/images/properties/prop3.jpg'],
+};
+
+const services = {
+  'plots-land': {
+    num: '01',
+    title: 'Plots & Land',
+    subtitle: 'Own the ground beneath your future.',
+    description: 'Whether you are looking to build your dream home or invest in appreciating land, we help you find verified plots across Tamil Nadu with clean titles and clear ownership.',
+    highlights: [
+      'Residential plots in gated communities',
+      'Agricultural land with proper documentation',
+      'DTCP and CMDA approved layouts',
+      'Corner plots and highway-facing plots available',
+      'Locations chosen for long-term value growth',
+      'Legal due diligence handled end to end',
+    ],
+    process: [
+      { step: '01', title: 'Understand Your Need', desc: 'We discuss your budget, preferred location, purpose (residential or investment), and timeline.' },
+      { step: '02', title: 'Curated Shortlist', desc: 'We present only verified plots that match your criteria — no junk listings.' },
+      { step: '03', title: 'Site Visits', desc: 'We accompany you to every site visit and give you honest ground-level feedback.' },
+      { step: '04', title: 'Legal Verification', desc: 'Title deed check, encumbrance certificate, patta verification — all done before you commit.' },
+      { step: '05', title: 'Registration Support', desc: 'We guide you through the entire registration process from agreement to handover.' },
+    ],
+  },
+  'independent-houses': {
+    num: '02',
+    title: 'Independent Houses',
+    subtitle: 'Your home. Your rules. Your space.',
+    description: 'Standalone houses and villas for families who want complete privacy — no shared walls, no society politics, no compromise on space.',
+    highlights: [
+      'Individual houses and villas across Tamil Nadu',
+      'Options from compact 2BHK homes to spacious 5BHK villas',
+      'Gated community and standalone options',
+      'Verified structural quality and legal status',
+      'New construction and resale options available',
+      'Home loan liaison support included',
+    ],
+    process: [
+      { step: '01', title: 'Define Your Vision', desc: 'We understand the size, location, budget, and lifestyle needs of your family.' },
+      { step: '02', title: 'Matched Listings', desc: 'We share properties that genuinely fit — not everything in our database.' },
+      { step: '03', title: 'Accompanied Visits', desc: 'Site visits with honest assessment of construction quality and neighbourhood.' },
+      { step: '04', title: 'Negotiation', desc: 'We negotiate on your behalf to get the best possible price and terms.' },
+      { step: '05', title: 'Handover', desc: 'Full support through documentation, registration, and final handover inspection.' },
+    ],
+  },
+  'apartments-flats': {
+    num: '03',
+    title: 'Apartments & Flats',
+    subtitle: 'Smart living in the right community.',
+    description: '1, 2, and 3 BHK units in vetted residential complexes across South India — new launches at builder prices and ready-to-move options with zero waiting.',
+    highlights: [
+      '1 BHK, 2 BHK, and 3 BHK configurations',
+      'New launch projects with flexible payment plans',
+      'Ready-to-move apartments with immediate possession',
+      'RERA registered projects only',
+      'Amenity-rich gated communities',
+      'Home loan tie-ups with leading banks',
+    ],
+    process: [
+      { step: '01', title: 'Budget & Location', desc: 'We narrow down areas that suit your commute, lifestyle, and budget.' },
+      { step: '02', title: 'Builder Verification', desc: 'We check the builder\'s delivery track record and RERA compliance before recommending.' },
+      { step: '03', title: 'Project Walkthrough', desc: 'Sample flat visits and site inspections with our team.' },
+      { step: '04', title: 'Payment Plan', desc: 'We help you choose between construction-linked and time-linked payment plans.' },
+      { step: '05', title: 'Possession', desc: 'We stay involved until you receive keys and complete the snag list.' },
+    ],
+  },
+  'furnished-houses': {
+    num: '04',
+    title: 'Furnished Houses',
+    subtitle: 'Unpack and start living.',
+    description: 'Fully furnished, move-in ready homes where everything is taken care of — furniture, appliances, fixtures, and fittings. You arrive with your bags, not your tools.',
+    highlights: [
+      'Fully furnished with quality furniture',
+      'All appliances included — fridge, washing machine, AC',
+      'Modular kitchen with fittings',
+      'Interior designed and professionally styled',
+      'Ideal for NRIs, transferees, and busy professionals',
+      'Available for both purchase and long-term rent',
+    ],
+    process: [
+      { step: '01', title: 'Requirements', desc: 'We understand your move-in timeline, preferred location, and furnishing expectations.' },
+      { step: '02', title: 'Inventory Check', desc: 'We verify and document every item in the furnished inventory before you commit.' },
+      { step: '03', title: 'Condition Assessment', desc: 'We assess the quality and age of furnishings — no hidden deterioration.' },
+      { step: '04', title: 'Price Negotiation', desc: 'We ensure you pay fair market value for the furnished package.' },
+      { step: '05', title: 'Move-In Support', desc: 'We coordinate the handover and help you settle any snags immediately.' },
+    ],
+  },
+  'semi-furnished-houses': {
+    num: '05',
+    title: 'Semi-Furnished Houses',
+    subtitle: 'The essentials in place. The rest is yours.',
+    description: 'Homes with core fittings already installed — modular kitchen, wardrobes, lights, fans, and basic fixtures — so you can personalise the rest without starting from scratch.',
+    highlights: [
+      'Modular kitchen with cabinets and countertop',
+      'Wardrobes in all bedrooms',
+      'Lights and fans fitted throughout',
+      'Bathroom fittings and geysers included',
+      'Flooring and painting completed',
+      'Lower cost than fully furnished with less setup work',
+    ],
+    process: [
+      { step: '01', title: 'Fitting Checklist', desc: 'We go through exactly what is included so there are no surprises after purchase.' },
+      { step: '02', title: 'Quality Inspection', desc: 'We assess the brand and condition of installed fittings.' },
+      { step: '03', title: 'Customisation Scope', desc: 'We advise on what you can add or change without structural changes.' },
+      { step: '04', title: 'Negotiation', desc: 'Price negotiation factoring in the value of installed fittings.' },
+      { step: '05', title: 'Handover', desc: 'Documented handover with fitting inventory signed by both parties.' },
+    ],
+  },
+  'under-construction': {
+    num: '06',
+    title: 'Under-Construction Properties',
+    subtitle: 'Buy early. Pay smart. Build wealth.',
+    description: 'Get into new projects at builder prices with flexible payment plans — before the project is complete and before prices rise. We verify every builder\'s delivery track record before we recommend them.',
+    highlights: [
+      'Early-stage pricing advantage',
+      'Construction-linked payment plans',
+      'Only RERA registered projects',
+      'Builder delivery track record verified by us',
+      'Customisation options available in early stages',
+      'Higher appreciation potential vs ready properties',
+    ],
+    process: [
+      { step: '01', title: 'Builder Due Diligence', desc: 'We investigate the builder\'s past projects, delivery timelines, and legal standing.' },
+      { step: '02', title: 'RERA Verification', desc: 'We confirm RERA registration and check for any complaints or delays on record.' },
+      { step: '03', title: 'Payment Plan Review', desc: 'We explain every milestone payment and flag any unfavourable clauses.' },
+      { step: '04', title: 'Agreement Review', desc: 'We help you review the builder-buyer agreement before signing.' },
+      { step: '05', title: 'Construction Monitoring', desc: 'We do periodic site checks and keep you updated on progress.' },
+    ],
+  },
+  'commercial-properties': {
+    num: '07',
+    title: 'Commercial Properties',
+    subtitle: 'The right address changes everything.',
+    description: 'Shops, offices, and commercial spaces in high-footfall zones and business districts — for businesses that know location is not just a detail, it is a strategy.',
+    highlights: [
+      'Retail shops in high-footfall locations',
+      'Office spaces in business districts',
+      'Showroom and warehouse options',
+      'Ground floor and prime-frontage units',
+      'Available for purchase and long-term lease',
+      'Commercial loan assistance available',
+    ],
+    process: [
+      { step: '01', title: 'Business Needs Analysis', desc: 'We understand your business type, footfall requirements, and space specifications.' },
+      { step: '02', title: 'Location Strategy', desc: 'We recommend locations based on your target customer, competitors, and accessibility.' },
+      { step: '03', title: 'Shortlisting', desc: 'We present only spaces that match your commercial requirements — not just what is available.' },
+      { step: '04', title: 'Legal & Zoning Check', desc: 'We verify the property is commercially zoned and legally clear for your business type.' },
+      { step: '05', title: 'Deal Closure', desc: 'Negotiation, agreement drafting support, and registration assistance.' },
+    ],
+  },
+  'rentals': {
+    num: '08',
+    title: 'Rental Services',
+    subtitle: 'The right match. No mismatches.',
+    description: 'Houses, flats, and PG accommodations on rent across Tamil Nadu. We match tenants and landlords carefully — screening both sides so the arrangement works long-term.',
+    highlights: [
+      'Houses and flats for families and individuals',
+      'PG accommodations for students and working professionals',
+      'Fully furnished and unfurnished rental options',
+      'Tenant screening and background verification',
+      'Rental agreement drafting support',
+      'Long-term and short-term rental options',
+    ],
+    process: [
+      { step: '01', title: 'Requirement Gathering', desc: 'We understand your budget, preferred area, move-in date, and lifestyle needs.' },
+      { step: '02', title: 'Matched Properties', desc: 'We share only properties that genuinely match — not every available listing.' },
+      { step: '03', title: 'Site Visits', desc: 'We accompany you to visits and give honest feedback on the property and landlord.' },
+      { step: '04', title: 'Negotiation', desc: 'We negotiate rent, deposit amount, and lease terms on your behalf.' },
+      { step: '05', title: 'Agreement & Move-In', desc: 'Rental agreement drafting, signing support, and move-in coordination.' },
+    ],
+  },
+};
+
+const { slug } = Astro.params;
+const service = services[slug as keyof typeof services];
+const images = serviceImages[slug ?? ''] ?? [];
+
+if (!service) {
+  return Astro.redirect('/services');
+}
+---
+
+<BaseLayout title={`${service.title} — Kavi Properties`}>
+  <Navbar />
+
+  <!-- HERO -->
+  <section class="sp-hero" style={`background-image: url('${images[0]}')`}>
+    <div class="sp-hero-overlay"></div>
+    <div class="sp-hero-content">
+      <a href="/services" class="sp-back">← All Services</a>
+      <div class="sp-num">{service.num}</div>
+      <h1 class="sp-title">{service.title}</h1>
+      <p class="sp-subtitle">{service.subtitle}</p>
+    </div>
+    <div class="sp-hero-scroll"></div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="sp-overview">
+    <div class="sp-container">
+      <div class="sp-overview-grid">
+
+        <div class="sp-overview-left">
+          <div class="sp-img-frame" id="imgFrame">
+            <img src={images[0]} alt={service.title} class="sp-img" id="mainImg" />
+            <div class="sp-img-badge">
+              <span>{service.num}</span>
+              <span>{service.title}</span>
+            </div>
+            {images.length > 1 && (
+              <div class="sp-img-arrows">
+                <button class="sp-arrow" id="prevBtn" aria-label="Previous">‹</button>
+                <span class="sp-img-counter" id="imgCounter">1 / {images.length}</span>
+                <button class="sp-arrow" id="nextBtn" aria-label="Next">›</button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="sp-overview-right">
+          <span class="sp-label">Overview</span>
+          <div class="sp-rule"></div>
+          <p class="sp-desc">{service.description}</p>
+
+          <span class="sp-label" style="margin-top:2rem;">What's Included</span>
+          <div class="sp-rule"></div>
+          <ul class="sp-list">
+            {service.highlights.map(h => (
+              <li>{h}</li>
+            ))}
+          </ul>
+
+          <a href="/contact" class="sp-enquire">Enquire Now →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sp-process">
+    <div class="sp-container">
+      <span class="sp-label sp-label-gold">How It Works</span>
+      <div class="sp-rule sp-rule-gold"></div>
+      <h2 class="sp-process-title">Our process for <em>{service.title.toLowerCase()}</em></h2>
+      <div class="sp-steps">
+        {service.process.map(p => (
+          <div class="sp-step">
+            <div class="sp-step-num">{p.step}</div>
+            <div class="sp-step-body">
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sp-cta-band">
+    <div class="sp-container sp-cta-inner">
+      <div>
+        <h2 class="sp-cta-heading">Interested in <em>{service.title}?</em></h2>
+        <p class="sp-cta-sub">Tell us what you're looking for and we'll take it from there.</p>
+      </div>
+      <a href="/contact" class="sp-cta-btn">Start the Conversation →</a>
+    </div>
+  </section>
+
+  <Footer />
+  <script define:vars={{ images }}>
+  const mainImg = document.getElementById('mainImg');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const counter = document.getElementById('imgCounter');
+
+  if (images.length > 1) {
+    let current = 0;
+
+    function goTo(index) {
+      current = (index + images.length) % images.length;
+      mainImg.style.opacity = '0';
+      setTimeout(() => {
+        mainImg.src = images[current];
+        mainImg.style.opacity = '1';
+      }, 200);
+      counter.textContent = `${current + 1} / ${images.length}`;
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+  }
+</script>
+</BaseLayout>
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          (e.target as HTMLElement).classList.add('sp-visible');
+        }, i * 100);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.sp-step').forEach(el => io.observe(el));
+</script>
+<style>
+  /* BASE */
+  .sp-container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  .sp-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #1A5C2A;
+    margin-bottom: 0.5rem;
+  }
+  .sp-label-gold { color: #E6B800; }
+  .sp-rule { width: 36px; height: 2px; background: #1A5C2A; margin-bottom: 1.5rem; }
+  .sp-rule-gold { background: #E6B800; }
+
+  /* ── HERO ── */
+  .sp-hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: flex-end;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+  .sp-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(5,15,5,0.3) 0%,
+      rgba(5,15,5,0.85) 100%
+    );
+  }
+  .sp-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem clamp(3rem, 6vw, 5rem);
+    animation: spFadeUp 0.8s ease 0.1s both;
+  }
+  @keyframes spFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .sp-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    margin-bottom: 2.5rem;
+    transition: color 0.2s;
+  }
+  .sp-back:hover { color: #E6B800; }
+  .sp-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 300;
+    color: #E6B800;
+    opacity: 0.25;
+    line-height: 1;
+    margin-bottom: -0.5rem;
+  }
+  .sp-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+    margin: 0 0 0.85rem;
+  }
+  .sp-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    margin: 0;
+    max-width: 480px;
+  }
+  .sp-hero-scroll {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, transparent, rgba(230,184,0,0.5));
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+  /* ── OVERVIEW ── */
+  .sp-overview {
+    padding: clamp(4rem, 8vw, 6rem) 2rem;
+    background: #fff;
+  }
+  .sp-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Image side */
+  .sp-img-frame {
+    position: relative;
+    overflow: hidden;
+  }
+  .sp-img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
+  }
+  .sp-img-frame:hover .sp-img { transform: scale(1.04); }
+  .sp-img-badge {
+    position: absolute;
+    bottom: 0; left: 0;
+    background: #1A5C2A;
+    color: #fff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .sp-img-badge span:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #E6B800;
+    line-height: 1;
+  }
+  .sp-img-badge span:last-child {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Text side */
+  .sp-overview-right { padding-top: 0.5rem; }
+  .sp-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem;
+    color: #4a5c4b;
+    line-height: 1.95;
+    margin: 0 0 2rem;
+  }
+  .sp-list {
+    list-style: none;
+    padding: 0; margin: 0 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .sp-list li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: #0F1A10;
+    padding-left: 1.3rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .sp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.55em;
+    width: 6px; height: 6px;
+    background: #E6B800;
+    border-radius: 50%;
+  }
+  .sp-enquire {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.2rem;
+    background: #1A5C2A;
+    color: #E6B800;
+    text-decoration: none;
+    border: 1px solid #1A5C2A;
+    transition: background 0.25s, color 0.25s;
+  }
+  .sp-enquire:hover { background: #E6B800; color: #0F1A10; border-color: #E6B800; }
+
+  /* ── PROCESS ── */
+  .sp-process {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 2rem;
+    background: #0F1A10;
+  }
+  .sp-process-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+    color: #fff;
+    margin: 0 0 3rem;
+    line-height: 1.2;
+    max-width: 600px;
+  }
+  .sp-process-title em { font-style: italic; color: #E6B800; }
+  .sp-steps {
+    display: flex;
+    flex-direction: column;
+  }
+  .sp-step {
+    display: flex;
+    gap: 2.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .sp-step.sp-visible { opacity: 1; transform: translateX(0); }
+  .sp-step:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+  .sp-step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: #E6B800;
+    flex-shrink: 0;
+    min-width: 2.5rem;
+    line-height: 1;
+    opacity: 0.7;
+  }
+  .sp-step-body h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 0.4rem;
+  }
+  .sp-step-body p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  /* ── CTA BAND ── */
+  .sp-cta-band {
+    padding: clamp(3rem, 6vw, 5rem) 2rem;
+    background: #1A5C2A;
+    position: relative;
+    overflow: hidden;
+  }
+  .sp-cta-band::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(230,184,0,0.06);
+    pointer-events: none;
+  }
+  .sp-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .sp-cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+    color: #fff;
+    margin: 0 0 0.4rem;
+    line-height: 1.2;
+  }
+  .sp-cta-heading em { font-style: italic; color: #E6B800; }
+  .sp-cta-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    margin: 0;
+  }
+  .sp-cta-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 1rem 2.5rem;
+    background: #E6B800;
+    color: #0F1A10;
+    text-decoration: none;
+    border: 1px solid #E6B800;
+    transition: background 0.25s, color 0.25s;
+  }
+  .sp-cta-btn:hover { background: transparent; color: #E6B800; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .sp-overview-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .sp-img { height: 280px; }
+    .sp-num { font-size: 3rem; }
+    .sp-cta-inner { flex-direction: column; align-items: flex-start; }
+    .sp-step { gap: 1.25rem; }
+  }
+  .sp-img-arrows {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 3;
+  }
+  .sp-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    line-height: 1;
+  }
+  .sp-arrow:hover { background: #E6B800; color: #0F1A10; border-color: #E6B800; }
+  .sp-img-counter {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.7);
+    background: rgba(0,0,0,0.4);
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+  }
+  .sp-img {
+    transition: opacity 0.2s ease;
+  }
+</style>

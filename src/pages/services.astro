@@ -1,0 +1,503 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Services — Kavi Properties">
+  <Navbar />
+
+  <!-- HERO -->
+  <section class="sv-hero">
+    <div class="sv-hero-bg">
+      <img src="/images/hero.jpg" alt="Kavi Properties Services" />
+      <div class="sv-hero-overlay"></div>
+    </div>
+    <div class="sv-hero-content">
+      <span class="sv-label sv-label-gold">What We Offer</span>
+      <div class="sv-gold-rule"></div>
+      <h1 class="sv-hero-title">Not Just A Broker. <br /><em>A Partner.</em></h1>
+      <p class="sv-hero-sub">Six ways we work — each one designed to remove friction, protect your interests, and deliver clarity at every step.</p>
+    </div>
+    <div class="sv-scroll-line"></div>
+  </section>
+
+ <!-- SERVICES SECTION -->
+  <section class="sv-services-section">
+    <div class="sv-container">
+      <p class="sv-section-intro">
+        Every service we offer exists because a client once needed something and the industry failed them. We built our practice around filling those gaps — with honesty, expertise, and a long-term view.
+      </p>
+
+      <div class="sv-services-grid">
+
+        <a href="/services/plots-land" class="sv-card">
+          <div class="sv-card-num">01</div>
+          <div class="sv-card-body">
+            <h3><em>Plots & Land</em></h3>
+            <p>Residential and agricultural plots across Tamil Nadu — verified titles, clear ownership, and locations chosen for long-term value.</p>
+            <span class="sv-card-link">Explore →</span>
+          </div>
+        </a>
+
+        <a href="/services/independent-houses" class="sv-card">
+          <div class="sv-card-num">02</div>
+          <div class="sv-card-body">
+            <h3><em>Independent Houses</em></h3>
+            <p>Standalone houses and villas for families who want their own space — no shared walls, no society politics.</p>
+            <span class="sv-card-link">Explore →</span>
+          </div>
+        </a>
+
+        <a href="/services/apartments-flats" class="sv-card">
+          <div class="sv-card-num">03</div>
+          <div class="sv-card-body">
+            <h3><em>Apartments & Flats</em></h3>
+            <p>1, 2, and 3 BHK units in vetted residential complexes across South India — new launches and ready-to-move options.</p>
+            <span class="sv-card-link">Explore →</span>
+          </div>
+        </a>
+
+        <a href="/services/furnished-houses" class="sv-card">
+          <div class="sv-card-num">04</div>
+          <div class="sv-card-body">
+            <h3><em>Furnished Houses</em></h3>
+            <p>Fully furnished, move-in ready homes. Everything from furniture to appliances — unpack and start living.</p>
+            <span class="sv-card-link">Explore →</span>
+          </div>
+        </a>
+
+        <a href="/services/semi-furnished-houses" class="sv-card">
+          <div class="sv-card-num">05</div>
+          <div class="sv-card-body">
+            <h3><em>Semi-Furnished Houses</em></h3>
+            <p>Homes with core fittings in place — modular kitchen, wardrobes, lights — so you finish it your way.</p>
+            <span class="sv-card-link">Explore →</span>
+          </div>
+        </a>
+
+        <a href="/services/under-construction" class="sv-card">
+          <div class="sv-card-num">06</div>
+          <div class="sv-card-body">
+            <h3><em>Under-Construction Properties</em></h3>
+            <p>Buy early at builder prices with flexible payment plans. We verify delivery track records before recommending any project.</p>
+            <span class="sv-card-link">Explore →</span>
+          </div>
+        </a>
+
+        <a href="/services/commercial-properties" class="sv-card">
+          <div class="sv-card-num">07</div>
+          <div class="sv-card-body">
+            <h3><em>Commercial Properties</em></h3>
+            <p>Shops, offices, and commercial spaces in high-footfall zones — for businesses that need the right address.</p>
+            <span class="sv-card-link">Explore →</span>
+          </div>
+        </a>
+
+        <a href="/services/rentals" class="sv-card">
+          <div class="sv-card-num">08</div>
+          <div class="sv-card-body">
+            <h3><em>Rental Services</em></h3>
+            <p>Houses, flats, and PG accommodations on rent. We match tenants and landlords carefully — no mismatches, no surprises.</p>
+            <span class="sv-card-link">Explore →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+  <!-- WHY US BAND -->
+  <section class="sv-why">
+    <div class="sv-container">
+      <div class="sv-why-head">
+        <span class="sv-label sv-label-gold">Why Kavi</span>
+        <div class="sv-gold-rule"></div>
+        <h2 class="sv-why-title">The difference is in <em>how we work</em></h2>
+      </div>
+      <div class="sv-why-grid">
+        {[
+          { num: "12+", label: "Years of Practice", desc: "Over a decade of navigating South India's real estate market — we've seen every cycle, every trap, and every opportunity." },
+          { num: "200+", label: "Successful Closures", desc: "Each one handled personally. No file gets handed off to a junior. The same person who meets you sees the deal through." },
+          { num: "98%", label: "Client Satisfaction", desc: "Most of our new clients come through referrals. That number isn't a marketing metric — it's just what happens when you do the work right." },
+          { num: "3", label: "States Covered", desc: "Tamil Nadu, Kerala, and Karnataka — three distinct markets with different regulations, cultures, and price dynamics. We know all three." },
+        ].map(w => (
+          <div class="sv-why-card">
+            <span class="sv-why-num">{w.num}</span>
+            <span class="sv-why-label">{w.label}</span>
+            <p class="sv-why-desc">{w.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sv-cta">
+    <div class="sv-container sv-cta-inner">
+      <div>
+        <h2 class="sv-cta-heading">Ready to work with <em>people who care?</em></h2>
+        <p class="sv-cta-sub">Tell us what you need. We'll tell you honestly if we can help.</p>
+      </div>
+      <a href="/contact" class="sv-cta-btn">Start the Conversation →</a>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        (e.target as HTMLElement).classList.add('sv-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(
+    '.sv-item, .sv-why-card, .sv-intro-strip'
+  ).forEach(el => io.observe(el));
+</script>
+
+<style>
+  /* ── BASE ── */
+  .sv-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .sv-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .sv-label-dark { color: #1A5C2A; }
+  .sv-label-gold { color: #E6B800; }
+  .sv-gold-rule { width: 48px; height: 2px; background: #E6B800; margin-bottom: 1.25rem; }
+
+  /* ── HERO ── */
+  .sv-hero {
+    position: relative;
+    height: 70vh; min-height: 480px;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .sv-hero-bg { position: absolute; inset: 0; }
+  .sv-hero-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: svZoom 12s ease forwards; }
+  @keyframes svZoom { to { transform: scale(1); } }
+  .sv-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,20,10,0.15) 0%, rgba(10,20,10,0.82) 100%);
+  }
+  .sv-hero-content {
+    position: relative; z-index: 1;
+    max-width: 1200px; width: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem clamp(3.5rem, 7vw, 5rem);
+    animation: svFadeUp 0.9s ease 0.2s both;
+  }
+  @keyframes svFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .sv-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+    font-weight: 300; color: #fff;
+    line-height: 1.1; margin: 0 0 1.25rem;
+    max-width: 600px;
+  }
+  .sv-hero-title em { font-style: italic; color: #E6B800; }
+  .sv-hero-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; color: rgba(255,255,255,0.6);
+    max-width: 480px; line-height: 1.8; margin: 0;
+  }
+  .sv-scroll-line {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(230,184,0,0.6));
+    animation: svScrollPulse 2s ease infinite;
+  }
+  @keyframes svScrollPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* ── INTRO STRIP ── */
+  /* ── SERVICES SECTION ── */
+  .sv-services-section {
+    background: #F9F6EF;
+    padding: clamp(4rem, 8vw, 6rem) 1.5rem;
+  }
+  .sv-section-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    font-weight: 300; font-style: italic;
+    color: #4a5c4b;
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.85;
+  }
+  .sv-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .sv-card {
+    display: flex;
+    gap: 1.5rem;
+    background: #fff;
+    border: 1px solid rgba(26,92,42,0.1);
+    border-left: 3px solid #E6B800;
+    padding: 2rem 1.75rem;
+    text-decoration: none;
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-left-color 0.25s ease;
+  }
+  .sv-card:hover {
+    box-shadow: 0 12px 40px rgba(26,92,42,0.1);
+    transform: translateY(-3px);
+    border-left-color: #1A5C2A;
+  }
+  .sv-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: #E6B800;
+    opacity: 0.6;
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 2.5rem;
+  }
+  .sv-card-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #1A5C2A;
+    margin: 0 0 0.6rem;
+    line-height: 1.3;
+  }
+  .sv-card-body h3 em {
+    font-style: italic;
+    color: #0F1A10;
+  }
+  .sv-card-body p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem;
+    color: #4a5c4b;
+    line-height: 1.75;
+    margin: 0 0 1.25rem;
+  }
+  .sv-card-link {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1A5C2A;
+    border-bottom: 1px solid rgba(26,92,42,0.3);
+    padding-bottom: 2px;
+  }
+  .sv-card:hover .sv-card-link {
+    color: #E6B800;
+    border-color: #E6B800;
+  }
+  @media (max-width: 700px) {
+    .sv-services-grid { grid-template-columns: 1fr; }
+    .sv-card { padding: 1.5rem 1.25rem; }
+  }
+
+  /* ── SERVICES ── */
+  .sv-services {
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+    background: #fff;
+  }
+  .sv-divider {
+    width: 100%; height: 1px;
+    background: rgba(15,26,16,0.08);
+    margin: clamp(3rem, 6vw, 5rem) 0;
+  }
+
+  .sv-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .sv-item.sv-visible { opacity: 1; transform: translateY(0); }
+  .sv-item-right { direction: rtl; }
+  .sv-item-right > * { direction: ltr; }
+
+  /* Visual side */
+  .sv-item-visual {
+    position: relative;
+  }
+  .sv-item-img {
+    height: 420px;
+    overflow: hidden;
+  }
+  .sv-item-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+  .sv-item:hover .sv-item-img img { transform: scale(1.04); }
+  .sv-item-num {
+    position: absolute;
+    top: -1.5rem; left: -1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; font-weight: 300;
+    color: rgba(26,92,42,0.08);
+    line-height: 1; z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .sv-item-icon {
+    position: absolute;
+    bottom: -1.25rem; right: -1.25rem;
+    width: 60px; height: 60px;
+    background: #1A5C2A;
+    display: flex; align-items: center; justify-content: center;
+    color: #E6B800;
+    z-index: 2;
+    transition: background 0.3s ease;
+  }
+  .sv-item:hover .sv-item-icon { background: #E6B800; color: #1A5C2A; }
+
+  /* Body side */
+  .sv-item-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 300; color: #0F1A10;
+    line-height: 1.15; margin: 0 0 1.25rem;
+  }
+  .sv-item-title em { font-style: italic; color: #1A5C2A; }
+  .sv-item-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem; color: #4a5c4b;
+    line-height: 1.9; margin: 0 0 1rem;
+  }
+  .sv-item-list {
+    list-style: none; padding: 0; margin: 1.25rem 0 1.75rem;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .sv-item-list li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; color: #4a5c4b;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .sv-item-list li::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 6px; height: 6px;
+    background: #E6B800; border-radius: 50%;
+  }
+  .sv-item-cta {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: transparent; color: #1A5C2A;
+    border: 1px solid #1A5C2A;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .sv-item-cta:hover { background: #1A5C2A; color: #fff; }
+
+  /* ── WHY US ── */
+  .sv-why {
+    padding: clamp(4rem, 8vw, 6rem) 1.5rem;
+    background: #F9F6EF;
+  }
+  .sv-why-head { max-width: 520px; margin-bottom: 3.5rem; }
+  .sv-why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 300; color: #0F1A10;
+    margin: 0; line-height: 1.2;
+  }
+  .sv-why-title em { font-style: italic; color: #1A5C2A; }
+  .sv-why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .sv-why-card {
+    background: #fff;
+    padding: 2rem 1.75rem;
+    border: 1px solid rgba(15,26,16,0.07);
+    border-top: 3px solid #E6B800;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+  }
+  .sv-why-card.sv-visible { opacity: 1; transform: translateY(0); }
+  .sv-why-card:hover { box-shadow: 0 16px 40px rgba(15,26,16,0.08); }
+  .sv-why-num {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300;
+    color: #1A5C2A; line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .sv-why-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #4a5c4b;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(15,26,16,0.08);
+  }
+  .sv-why-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; color: #4a5c4b;
+    line-height: 1.85; margin: 0;
+  }
+
+  /* ── CTA ── */
+  .sv-cta {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+    background: #1A5C2A;
+  }
+  .sv-cta-inner {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 3rem; flex-wrap: wrap;
+  }
+  .sv-cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 300; color: #fff;
+    margin: 0 0 0.5rem; line-height: 1.2;
+  }
+  .sv-cta-heading em { font-style: italic; color: #E6B800; }
+  .sv-cta-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: rgba(255,255,255,0.6); margin: 0;
+  }
+  .sv-cta-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.14em;
+    text-transform: uppercase; white-space: nowrap;
+    padding: 1rem 2.5rem;
+    background: #E6B800; color: #0F1A10;
+    border: 1px solid #E6B800;
+    transition: background 0.25s ease, color 0.25s ease;
+    text-decoration: none;
+  }
+  .sv-cta-btn:hover { background: transparent; color: #E6B800; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sv-item { grid-template-columns: 1fr; }
+    .sv-item-right { direction: ltr; }
+    .sv-item-img { height: 280px; }
+    .sv-item-num { font-size: 4rem; }
+    .sv-why-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .sv-why-grid { grid-template-columns: 1fr; }
+    .sv-cta-inner { flex-direction: column; align-items: flex-start; }
+    .sv-item-icon { bottom: -1rem; right: -0.5rem; }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+---
+
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+        <img src="/images/logo.png" alt="Kavi Properties" />
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="/about">About</a>
+      <a href="/collections">Collections</a>
+      <a href="/services">Services</a>
+      <a href="/contact">Contact</a>
+    </nav>
+
+    <a href="/contact" class="btn btn-gold nav-cta">Enquire</a>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  // Sticky scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar?.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger?.addEventListener('click', () => {
+    navLinks?.classList.toggle('open');
+    hamburger.classList.toggle('active');
+  });
+
+  // Close on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks?.classList.remove('open');
+      hamburger?.classList.remove('active');
+    });
+  });
+</script>
+
+<style>
+  .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.4rem 1.5rem;
+  background: linear-gradient(to bottom, rgba(15, 26, 16, 0.75) 0%, transparent 100%);
+  transition: background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: var(--green-deep);
+  padding: 0.9rem 1.5rem;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.18);
+}
+  .nav-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .nav-logo img {
+  height: 52px;
+  width: auto;
+  background: white;
+  border-radius: 6px;
+  padding: 4px 8px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.25s ease;
+  }
+
+  .nav-links a:hover {
+    opacity: 1;
+  }
+
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+
+  .nav-cta {
+    font-size: 0.72rem;
+    padding: 0.65rem 1.4rem;
+    white-space: nowrap;
+  }
+
+  /* Hamburger */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--white);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .nav-hamburger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .nav-hamburger { display: flex; }
+    .nav-cta { display: none; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      background: var(--green-deep);
+      padding: 2rem 1.5rem;
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .nav-links.open { display: flex; }
+  }
+  .logo-text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+  letter-spacing: 0.08em;
+}
+.logo-text em {
+  font-style: italic;
+  color: var(--gold);
+  font-size: 1rem;
+}
+</style>

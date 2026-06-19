@@ -1,0 +1,664 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Collections — Kavi Properties">
+  <Navbar />
+
+  <!-- HERO -->
+  <section class="cl-hero">
+    <div class="cl-hero-bg">
+      <img src="/images/hero.jpg" alt="Collections" />
+      <div class="cl-hero-overlay"></div>
+    </div>
+    <div class="cl-hero-content">
+      <span class="cl-label cl-label-gold">Current Portfolio</span>
+      <div class="cl-gold-rule"></div>
+      <h1 class="cl-hero-title">Properties Curated <br /><em>With Intention</em></h1>
+      <p class="cl-hero-sub">Every listing is personally vetted — for location, integrity, and long-term value.</p>
+    </div>
+    <div class="cl-scroll-line"></div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <section class="cl-filter-bar">
+    <div class="cl-container">
+      <div class="cl-filters">
+        <button class="cl-filter-btn cl-active" data-filter="all">All Properties</button>
+        <button class="cl-filter-btn" data-filter="apartment">Apartments</button>
+        <button class="cl-filter-btn" data-filter="villa">Villas</button>
+        <button class="cl-filter-btn" data-filter="penthouse">Penthouses</button>
+        <button class="cl-filter-btn" data-filter="plot">Land & Plots</button>
+        <button class="cl-filter-btn" data-filter="sea-facing">Sea-facing Villas </button>
+      </div>
+      <div class="cl-filter-count">
+        <span id="cl-count">8</span> properties
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="cl-featured">
+    <div class="cl-container">
+      <div class="cl-featured-grid">
+
+        <div class="cl-card cl-card-featured" data-type="apartment">
+          <div class="cl-card-img">
+            <img src="/images/properties/prop1.jpg" alt="The Verdant Residences" />
+            <div class="cl-card-badge cl-badge-new">New Launch</div>
+            <div class="cl-card-overlay"></div>
+          </div>
+          <div class="cl-card-body">
+            <div class="cl-card-meta">
+              <span class="cl-card-type">Apartment</span>
+              <span class="cl-card-config">2 & 3 BHK</span>
+            </div>
+            <h2 class="cl-card-title">The Verdant Residences</h2>
+            <p class="cl-card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Coimbatore, Tamil Nadu
+            </p>
+            <p class="cl-card-desc">A gated green community built around open courtyards and natural light. Designed for families who want space to breathe without leaving the city.</p>
+            <div class="cl-card-footer">
+              <div class="cl-card-price">
+                <span class="cl-price-from">Starting from</span>
+                <span class="cl-price-val">₹85 L</span>
+              </div>
+              <a href="/contact" class="cl-card-cta">Enquire →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-card cl-card-featured" data-type="villa">
+          <div class="cl-card-img">
+            <img src="/images/properties/prop6.jpg" alt="Nilgiri Retreat" />
+            <div class="cl-card-badge cl-badge-excl">Exclusive</div>
+            <div class="cl-card-overlay"></div>
+          </div>
+          <div class="cl-card-body">
+            <div class="cl-card-meta">
+              <span class="cl-card-type">Villa</span>
+              <span class="cl-card-config">4 & 5 BHK</span>
+            </div>
+            <h2 class="cl-card-title">Nilgiri Retreat</h2>
+            <p class="cl-card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Ooty, Tamil Nadu
+            </p>
+            <p class="cl-card-desc">A misty hill estate nestled in the Nilgiris with sweeping valley views. Built for those who want seclusion without sacrificing comfort.</p>
+            <div class="cl-card-footer">
+              <div class="cl-card-price">
+                <span class="cl-price-from">Starting from</span>
+                <span class="cl-price-val">₹1.8 Cr</span>
+              </div>
+              <a href="/contact" class="cl-card-cta">Enquire →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN GRID -->
+
+  <!-- MAIN GRID -->
+  <section class="cl-grid-section">
+    <div class="cl-container">
+      <div class="cl-grid" id="cl-grid">
+
+        <div class="cl-card cl-card-grid" data-type="penthouse">
+          <div class="cl-card-img">
+            <img src="/images/properties/prop3.jpg" alt="The Canopy" />
+            <div class="cl-card-badge cl-badge-excl">Exclusive</div>
+            <div class="cl-card-overlay"></div>
+          </div>
+          <div class="cl-card-body">
+            <div class="cl-card-meta">
+              <span class="cl-card-type">Penthouse</span>
+              <span class="cl-card-config">4 BHK</span>
+            </div>
+            <h2 class="cl-card-title">The Canopy</h2>
+            <p class="cl-card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Bengaluru, Karnataka
+            </p>
+            <div class="cl-card-footer">
+              <div class="cl-card-price">
+                <span class="cl-price-from">Starting from</span>
+                <span class="cl-price-val">₹2.4 Cr</span>
+              </div>
+              <a href="/contact" class="cl-card-cta">Enquire →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-card cl-card-grid" data-type="plot">
+          <div class="cl-card-img">
+            <img src="/images/properties/prop4.jpg" alt="Heritage Acres" />
+            <div class="cl-card-badge cl-badge-new">New Launch</div>
+            <div class="cl-card-overlay"></div>
+          </div>
+          <div class="cl-card-body">
+            <div class="cl-card-meta">
+              <span class="cl-card-type">Land & Plot</span>
+              <span class="cl-card-config">1200–4000 sqft</span>
+            </div>
+            <h2 class="cl-card-title">Heritage Acres</h2>
+            <p class="cl-card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Mysuru, Karnataka
+            </p>
+            <div class="cl-card-footer">
+              <div class="cl-card-price">
+                <span class="cl-price-from">Starting from</span>
+                <span class="cl-price-val">₹42 L</span>
+              </div>
+              <a href="/contact" class="cl-card-cta">Enquire →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-card cl-card-grid" data-type="apartment">
+          <div class="cl-card-img">
+            <img src="/images/properties/prop5.jpg" alt="The Palms" />
+            <div class="cl-card-badge cl-badge-ready">Ready to Move</div>
+            <div class="cl-card-overlay"></div>
+          </div>
+          <div class="cl-card-body">
+            <div class="cl-card-meta">
+              <span class="cl-card-type">Apartment</span>
+              <span class="cl-card-config">1, 2 & 3 BHK</span>
+            </div>
+            <h2 class="cl-card-title">The Palms</h2>
+            <p class="cl-card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Chennai, Tamil Nadu
+            </p>
+            <div class="cl-card-footer">
+              <div class="cl-card-price">
+                <span class="cl-price-from">Starting from</span>
+                <span class="cl-price-val">₹65 L</span>
+              </div>
+              <a href="/contact" class="cl-card-cta">Enquire →</a>
+            </div>
+          </div>
+        </div>
+
+        
+
+        <div class="cl-card cl-card-grid" data-type="sea-facing">
+          <div class="cl-card-img">
+            <img src="/images/properties/prop7.jpg" alt="Coastal Commons" />
+            <div class="cl-card-badge cl-badge-new">New Launch</div>
+            <div class="cl-card-overlay"></div>
+          </div>
+          <div class="cl-card-body">
+            <div class="cl-card-meta">
+              <span class="cl-card-type">Land & Plot</span>
+              <span class="cl-card-config">2400–8000 sqft</span>
+            </div>
+            <h2 class="cl-card-title">Coastal Commons</h2>
+            <p class="cl-card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Pondicherry
+            </p>
+            <div class="cl-card-footer">
+              <div class="cl-card-price">
+                <span class="cl-price-from">Starting from</span>
+                <span class="cl-price-val">₹58 L</span>
+              </div>
+              <a href="/contact" class="cl-card-cta">Enquire →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-card cl-card-grid" data-type="penthouse">
+          <div class="cl-card-img">
+            <img src="/images/properties/prop8.jpg" alt="Sky Loft 21" />
+            <div class="cl-card-badge cl-badge-excl">Exclusive</div>
+            <div class="cl-card-overlay"></div>
+          </div>
+          <div class="cl-card-body">
+            <div class="cl-card-meta">
+              <span class="cl-card-type">Penthouse</span>
+              <span class="cl-card-config">3 & 4 BHK</span>
+            </div>
+            <h2 class="cl-card-title">Sky Loft 21</h2>
+            <p class="cl-card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Bengaluru, Karnataka
+            </p>
+            <div class="cl-card-footer">
+              <div class="cl-card-price">
+                <span class="cl-price-from">Starting from</span>
+                <span class="cl-price-val">₹3.1 Cr</span>
+              </div>
+              <a href="/contact" class="cl-card-cta">Enquire →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div class="cl-empty" id="cl-empty" style="display:none">
+        <p>No properties found in this category yet.</p>
+        <button class="cl-filter-btn cl-active" onclick="resetFilter()">View All →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cl-cta">
+    <div class="cl-container cl-cta-inner">
+      <div>
+        <h2 class="cl-cta-heading">Don't see what <em>you're looking for?</em></h2>
+        <p class="cl-cta-sub">We have off-market listings and upcoming launches not shown here. Talk to us.</p>
+      </div>
+      <a href="/contact" class="cl-cta-btn">Start a Conversation →</a>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  // Filter logic
+  const btns = document.querySelectorAll('.cl-filter-btn');
+  const cards = document.querySelectorAll('#cl-grid .cl-card-grid');
+  const countEl = document.getElementById('cl-count');
+  const emptyEl = document.getElementById('cl-empty');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('cl-active'));
+      btn.classList.add('cl-active');
+      const filter = btn.dataset.filter;
+      let visible = 0;
+      cards.forEach(card => {
+        const match = filter === 'all' || card.dataset.type === filter;
+        (card as HTMLElement).style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      // featured section visibility
+      const featured = document.querySelectorAll('.cl-card-featured');
+      featured.forEach(card => {
+        const match = filter === 'all' || (card as HTMLElement).dataset.type === filter;
+        (card as HTMLElement).style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+    });
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        (e.target as HTMLElement).classList.add('cl-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.cl-card, .cl-filter-bar').forEach(el => io.observe(el));
+
+  // Reset filter helper
+  (window as any).resetFilter = () => {
+    btns.forEach(b => b.classList.remove('cl-active'));
+    btns[0].classList.add('cl-active');
+    cards.forEach(card => (card as HTMLElement).style.display = '');
+    if (countEl) countEl.textContent = '8';
+    if (emptyEl) emptyEl.style.display = 'none';
+  };
+</script>
+
+<style>
+  /* ── BASE ── */
+  .cl-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .cl-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .cl-label-gold { color: #E6B800; }
+  .cl-gold-rule { width: 48px; height: 2px; background: #E6B800; margin-bottom: 1.25rem; }
+
+  /* ── HERO ── */
+  .cl-hero {
+    position: relative;
+    height: 70vh;
+    min-height: 480px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .cl-hero-bg { position: absolute; inset: 0; }
+  .cl-hero-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: clZoom 12s ease forwards; }
+  @keyframes clZoom { to { transform: scale(1); } }
+  .cl-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,20,10,0.15) 0%, rgba(10,20,10,0.82) 100%);
+  }
+  .cl-hero-content {
+    position: relative; z-index: 1;
+    max-width: 1200px; width: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem clamp(3.5rem, 7vw, 5rem);
+    animation: clFadeUp 0.9s ease 0.2s both;
+  }
+  @keyframes clFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .cl-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+    margin: 0 0 1.25rem;
+    max-width: 640px;
+  }
+  .cl-hero-title em { font-style: italic; color: #E6B800; }
+  .cl-hero-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 420px;
+    line-height: 1.8;
+    margin: 0;
+  }
+  .cl-scroll-line {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(230,184,0,0.6));
+    animation: clScrollPulse 2s ease infinite;
+  }
+  @keyframes clScrollPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* ── FILTER BAR ── */
+  .cl-filter-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid rgba(15,26,16,0.1);
+    padding: 0 1.5rem;
+    opacity: 0; transform: translateY(-8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .cl-filter-bar.cl-visible { opacity: 1; transform: translateY(0); }
+  .cl-filter-bar .cl-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0; padding-bottom: 0;
+  }
+  .cl-filters {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cl-filters::-webkit-scrollbar { display: none; }
+  .cl-filter-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1.1rem 1.4rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #4a5c4b;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .cl-filter-btn:hover { color: #1A5C2A; }
+  .cl-filter-btn.cl-active {
+    color: #1A5C2A;
+    border-bottom-color: #E6B800;
+    font-weight: 500;
+  }
+  .cl-filter-count {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: #4a5c4b;
+    white-space: nowrap;
+    padding: 1rem 0;
+  }
+  .cl-filter-count span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #1A5C2A;
+    font-weight: 400;
+  }
+
+  /* ── CARDS SHARED ── */
+  .cl-card {
+    background: #fff;
+    overflow: hidden;
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  .cl-card.cl-visible { opacity: 1; transform: translateY(0); }
+  .cl-card-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .cl-card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+  .cl-card:hover .cl-card-img img { transform: scale(1.05); }
+  .cl-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,20,10,0.4) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .cl-card:hover .cl-card-overlay { opacity: 1; }
+  .cl-card-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    z-index: 1;
+  }
+  .cl-badge-new { background: #1A5C2A; color: #fff; }
+  .cl-badge-ready { background: #E6B800; color: #0F1A10; }
+  .cl-badge-excl { background: #0F1A10; color: #E6B800; }
+
+  .cl-card-body { padding: 1.75rem 1.75rem 1.5rem; }
+  .cl-card-meta {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .cl-card-type {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #1A5C2A;
+  }
+  .cl-card-config {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; color: #4a5c4b;
+    padding-left: 0.75rem;
+    border-left: 1px solid rgba(15,26,16,0.15);
+  }
+  .cl-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: #0F1A10; margin: 0 0 0.5rem;
+    line-height: 1.2;
+  }
+  .cl-card-location {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; color: #4a5c4b;
+    margin: 0 0 0.85rem;
+  }
+  .cl-card-location svg { color: #1A5C2A; flex-shrink: 0; }
+  .cl-card-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; color: #4a5c4b;
+    line-height: 1.85; margin: 0 0 1.25rem;
+  }
+  .cl-card-footer {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(15,26,16,0.08);
+  }
+  .cl-card-price { display: flex; flex-direction: column; gap: 0.15rem; }
+  .cl-price-from {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.6rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #4a5c4b;
+  }
+  .cl-price-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: #1A5C2A; line-height: 1;
+  }
+  .cl-card-cta {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.5rem;
+    background: #0F1A10; color: #fff;
+    border: 1px solid #0F1A10;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    text-decoration: none;
+  }
+  .cl-card-cta:hover { background: #E6B800; border-color: #E6B800; color: #0F1A10; }
+
+  /* ── FEATURED GRID ── */
+  .cl-featured { padding: clamp(3rem, 6vw, 5rem) 1.5rem 0; background: #F9F6EF; }
+  .cl-featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+  .cl-card-featured { border: 1px solid rgba(15,26,16,0.07); }
+  .cl-card-featured:only-child { grid-column: 1 / -1; }
+  .cl-card-featured:only-child .cl-card-img { height: 420px; }
+  .cl-card-featured .cl-card-img { height: 320px; }
+  .cl-card-featured:hover { box-shadow: 0 20px 50px rgba(15,26,16,0.1); }
+
+  /* ── MAIN GRID ── */
+  .cl-grid-section { padding: 1.5rem 1.5rem clamp(4rem, 8vw, 7rem); background: #F9F6EF; }
+  .cl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .cl-card-grid { border: 1px solid rgba(15,26,16,0.07); }
+  .cl-card-grid .cl-card-img { height: 220px; }
+  .cl-card-grid:hover { box-shadow: 0 16px 40px rgba(15,26,16,0.09); }
+
+  /* stagger grid cards */
+  .cl-card-grid:nth-child(1) { transition-delay: 0.05s; }
+  .cl-card-grid:nth-child(2) { transition-delay: 0.12s; }
+  .cl-card-grid:nth-child(3) { transition-delay: 0.19s; }
+  .cl-card-grid:nth-child(4) { transition-delay: 0.05s; }
+  .cl-card-grid:nth-child(5) { transition-delay: 0.12s; }
+  .cl-card-grid:nth-child(6) { transition-delay: 0.19s; }
+
+  /* ── EMPTY STATE ── */
+  .cl-empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    color: #4a5c4b;
+    font-size: 0.95rem;
+  }
+
+  /* ── CTA BAND ── */
+  .cl-cta {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+    background: #0F1A10;
+    border-top: 2px solid rgba(230,184,0,0.2);
+  }
+  .cl-cta-inner {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 3rem; flex-wrap: wrap;
+  }
+  .cl-cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 300; color: #fff;
+    margin: 0 0 0.5rem; line-height: 1.2;
+  }
+  .cl-cta-heading em { font-style: italic; color: #E6B800; }
+  .cl-cta-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: rgba(255,255,255,0.5); margin: 0;
+  }
+  .cl-cta-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.14em;
+    text-transform: uppercase; white-space: nowrap;
+    padding: 1rem 2.5rem;
+    background: #E6B800; color: #0F1A10;
+    border: 1px solid #E6B800;
+    transition: background 0.25s ease, color 0.25s ease;
+    text-decoration: none;
+  }
+  .cl-cta-btn:hover { background: transparent; color: #E6B800; }
+
+  /* ── RESPONSIVE ── */
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .cl-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .cl-featured-grid { grid-template-columns: 1fr; }
+    .cl-card-featured .cl-card-img { height: 260px; }
+    .cl-grid { grid-template-columns: 1fr; }
+    .cl-cta-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .cl-cta-btn { width: 100%; text-align: center; }
+  }
+  @media (max-width: 540px) {
+    .cl-hero-title { font-size: clamp(2rem, 8vw, 2.8rem); }
+    .cl-hero-title br { display: none; }
+    .cl-hero-sub { font-size: 0.88rem; }
+    .cl-hero { height: 65vh; min-height: 420px; }
+
+    .cl-filter-bar .cl-container {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 0;
+    }
+    .cl-filters {
+      width: 100%;
+      border-bottom: 1px solid rgba(15,26,16,0.08);
+    }
+    .cl-filter-btn {
+      padding: 0.9rem 1rem;
+      font-size: 0.68rem;
+    }
+    .cl-filter-count {
+      padding: 0.6rem 1.5rem;
+      font-size: 0.75rem;
+    }
+
+    .cl-card-body { padding: 1.25rem 1.25rem 1rem; }
+    .cl-card-title { font-size: 1.25rem; }
+    .cl-card-footer { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .cl-card-cta { width: 100%; text-align: center; }
+    .cl-price-val { font-size: 1.3rem; }
+
+    .cl-featured { padding: 2rem 1.25rem 0; }
+    .cl-grid-section { padding: 1.25rem 1.25rem 3rem; }
+
+    .cl-cta-heading { font-size: clamp(1.6rem, 7vw, 2rem); }
+  }
+</style>
